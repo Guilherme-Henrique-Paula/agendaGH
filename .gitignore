@@ -1,0 +1,15 @@
+node_modules/
+.env
+
+# Ignorar pastas de sistema local e de bots/logs
+.gemini/
+.vscode/
+logs/
+*.log
+.wwebjs_auth/
+.wwebjs_cache/
+
+# Prisma
+# Apenas ignorar o banco SQLite caso esteja usando SQLite (não ignora schemas mysql)
+prisma/*.db
+prisma/*.db-journal

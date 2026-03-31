@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Premium - Barbearia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #d4af37;
+      --gold-hover: #aa8929;
+      --dark: #121212;
+      --card-bg: #1e1e1e;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      background-color: var(--dark);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .topbar {
+      background-color: #0a0a0a;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .topbar .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .nav-tabs {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-tabs .nav-link {
+      color: #aaa;
+      border: none;
+      border-bottom: 2px solid transparent;
+      font-weight: 600;
+      padding: 1rem 1.5rem;
+    }
+
+    .nav-tabs .nav-link:hover {
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .nav-tabs .nav-link.active {
+      color: var(--gold);
+      background: transparent;
+      border-color: var(--gold);
+    }
+
+    .premium-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      padding: 1.5rem;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-hover));
+      color: #000;
+      font-weight: 600;
+      border: none;
+    }
+
+    .btn-gold:hover {
+      color: #000;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .status-badge {
+      font-weight: 600;
+      font-size: 0.85em;
+      padding: 5px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .status-PENDING {
+      background: rgba(255, 193, 7, 0.2);
+      color: #ffc107;
+      border: 1px solid rgba(255, 193, 7, 0.3);
+    }
+
+    .status-CONFIRMED {
+      background: rgba(13, 202, 240, 0.2);
+      color: #0dcaf0;
+      border: 1px solid rgba(13, 202, 240, 0.3);
+    }
+
+    .status-COMPLETED {
+      background: rgba(25, 135, 84, 0.2);
+      color: #198754;
+      border: 1px solid rgba(25, 135, 84, 0.3);
+    }
+
+    .status-CANCELLED {
+      background: rgba(220, 53, 69, 0.2);
+      color: #dc3545;
+      border: 1px solid rgba(220, 53, 69, 0.3);
+    }
+
+    .table-dark {
+      --bs-table-bg: transparent;
+    }
+
+    .table-dark th {
+      color: #888;
+      text-transform: uppercase;
+      font-size: 0.8em;
+      letter-spacing: 1px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .table-dark td {
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+
+    .modal-content {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--border-color);
+    }
+
+    .form-control {
+      background-color: rgba(0, 0, 0, 0.2) !important;
+      border: 1px solid var(--border-color);
+      color: #fff;
+    }
+
+    .form-control:focus {
+      box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+      border-color: var(--gold);
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg topbar py-3 mb-4">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand text-warning" href="#"><i class="fa-solid fa-scissors me-2"></i>BARBERSHOP PREMIUM</a>
+    </div>
+  </nav>
+
+  <div class="container-fluid px-4">
+    <!-- Tabs Navigation -->
+    <ul class="nav nav-tabs mb-4" id="adminTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="agenda-tab" data-bs-toggle="tab" data-bs-target="#agendaPanel" type="button"
+          role="tab"><i class="fa-solid fa-calendar-check me-2"></i>Agenda</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="barbers-tab" data-bs-toggle="tab" data-bs-target="#barbersPanel" type="button"
+          onclick="loadBarbers()" role="tab"><i class="fa-solid fa-users me-2"></i>Barbeiros</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="services-tab" data-bs-toggle="tab" data-bs-target="#servicesPanel" type="button"
+          onclick="loadServices()" role="tab"><i class="fa-solid fa-list me-2"></i>Serviços</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="config-tab" data-bs-toggle="tab" data-bs-target="#configPanel" type="button"
+          role="tab"><i class="fa-solid fa-gear me-2"></i>Configurações</button>
+      </li>
+    </ul>
+
+    <!-- Tab Contents -->
+    <div class="tab-content" id="adminTabsContent">
+
+      <!-- AGENDA PANEL -->
+      <div class="tab-pane fade show active" id="agendaPanel" role="tabpanel">
+        <div class="premium-card">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0"><i class="fa-regular fa-clock text-warning me-2"></i>Agendamentos do Dia</h4>
+            <button class="btn btn-outline-light btn-sm" onclick="loadAgenda()"><i
+                class="fa-solid fa-rotate-right me-1"></i>Atualizar</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+              <thead>
+                <tr>
+                  <th>Data / Hora</th>
+                  <th>Cliente</th>
+                  <th>Contato</th>
+                  <th>Serviço</th>
+                  <th>Profissional</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="agendaTableBody">
+                <tr>
+                  <td colspan="7" class="text-center py-4 text-muted"><i
+                      class="fa-solid fa-spinner fa-spin me-2"></i>Carregando agendamentos...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARBERS PANEL -->
+      <div class="tab-pane fade" id="barbersPanel" role="tabpanel">
+        <div class="premium-card">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0"><i class="fa-solid fa-user-tie text-warning me-2"></i>Equipe de Barbeiros</h4>
+            <button class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#addBarberModal"><i
+                class="fa-solid fa-plus me-1"></i>Novo Barbeiro</button>
+          </div>
+          <div class="row" id="barbersList">
+            <div class="col-12 text-center text-muted py-4"><i class="fa-solid fa-spinner fa-spin me-2"></i>Carregando
+              barbeiros...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES PANEL -->
+      <div class="tab-pane fade" id="servicesPanel" role="tabpanel">
+        <div class="premium-card">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="mb-0"><i class="fa-solid fa-scissors text-warning me-2"></i>Catálogo de Serviços</h4>
+            <button class="btn btn-gold btn-sm" data-bs-toggle="modal" data-bs-target="#addServiceModal"><i
+                class="fa-solid fa-plus me-1"></i>Novo Serviço</button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-dark mb-0">
+              <thead>
+                <tr>
+                  <th># ID</th>
+                  <th>Nome do Corte</th>
+                  <th>Duração</th>
+                  <th>Preço</th>
+                </tr>
+              </thead>
+              <tbody id="servicesTableBody">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIG PANEL -->
+      <div class="tab-pane fade" id="configPanel" role="tabpanel">
+        <div class="premium-card text-center py-5">
+          <h4 class="mb-3"><i class="fa-brands fa-whatsapp text-success me-2"></i>Bot do WhatsApp</h4>
+          <p class="text-muted mb-4">Gerencie a conexão da barbearia com o WhatsApp para os envios automáticos.</p>
+          
+          <div class="d-inline-block px-4 py-3 rounded mb-4" style="background: rgba(0,0,0,0.3); border: 1px solid var(--border-color);">
+            <div class="mb-3">
+              <span id="waStatusBadge" class="status-badge status-CANCELLED">VERIFICANDO STATUS...</span>
+            </div>
+            
+            <div id="waQrCodeContainer" style="display: none;">
+              <p class="small text-muted mb-2">Abra o WhatsApp no celular e escaneie o código abaixo:</p>
+              <div class="bg-white p-2 d-inline-block rounded">
+                <img id="waQrCodeImg" src="" alt="QR Code" style="max-width: 250px; width: 100%;">
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal ADD BARBER -->
+  <div class="modal fade" id="addBarberModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-warning"><i class="fa-solid fa-user-plus me-2"></i>Cadastrar Profissional</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="barberForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label text-muted">Nome do Barbeiro</label>
+              <input type="text" class="form-control" id="bName" required placeholder="Ex: Arthur Pendragon">
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label text-muted">Início do Expediente</label>
+                <input type="time" class="form-control" id="bStart" required value="09:00">
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label text-muted">Fim do Expediente</label>
+                <input type="time" class="form-control" id="bEnd" required value="18:00">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-gold">Salvar Profissional</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal ADD SERVICE -->
+  <div class="modal fade" id="addServiceModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title text-warning"><i class="fa-solid fa-layer-group me-2"></i>Cadastrar Serviço</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="serviceForm">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label text-muted">Nome do Serviço (Corte)</label>
+              <input type="text" class="form-control" id="sName" required placeholder="Ex: Degradê Platinado">
+            </div>
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label class="form-label text-muted">Preço (R$)</label>
+                <input type="number" step="0.01" class="form-control" id="sPrice" required placeholder="45.00">
+              </div>
+              <div class="col-6 mb-3">
+                <label class="form-label text-muted">Duração Estimada</label>
+                <select class="form-control" id="sDuration">
+                  <option value="15">15 Minutos</option>
+                  <option value="30" selected>30 Minutos</option>
+                  <option value="45">45 Minutos</option>
+                  <option value="60">1 Hora</option>
+                  <option value="90">1 Hora e 30 Minutos</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-gold">Criar Serviço</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Utils
+    const formatTime = (iso) => {
+      const d = new Date(iso);
+      return `<strong class="text-white">${d.toLocaleDateString('pt-BR')}</strong> <span class="text-warning ms-1">${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</span>`;
+    };
+
+    // 1. CARREGAR E GERIR AGENDA
+    // 
+    async function loadAgenda() {
+      try {
+        const res = await fetch('/api/agendamentos');
+        const data = await res.json();
+        const tbody = document.getElementById('agendaTableBody');
+        tbody.innerHTML = '';
+
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Sua agenda está vazia no momento.</td></tr>';
+          return;
+        }
+
+        data.forEach(apt => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${formatTime(apt.startTime)}</td>
+            <td class="fw-bold">${apt.client?.name || '--'}</td>
+            <td class="text-muted">
+              ${apt.client?.phone ? `<a href="https://wa.me/55${apt.client.phone.replace(/\\D/g, '')}?text=Ol%C3%A1%20${encodeURIComponent(apt.client.name)}!%20Mensagem%20da%20Barbearia.%20Gostar%C3%ADamos%20de%20falar%20sobre%20o%20seu%20agendamento." target="_blank" class="text-success text-decoration-none" title="Conversar no WhatsApp"><i class="fa-brands fa-whatsapp me-1"></i>${apt.client.phone}</a>` : '--'}
+            </td>
+            <td>${apt.service?.name || '--'}</td>
+            <td><i class="fa-solid fa-user-tie text-secondary me-1"></i>${apt.barber?.name || '--'}</td>
+            <td><span class="status-badge status-${apt.status}">${apt.status}</span></td>
+            <td>
+              <select class="form-select form-select-sm bg-dark text-light border-secondary mb-1" onchange="updateStatus(${apt.id}, this)">
+                <option value="" disabled selected>Status...</option>
+                <option value="PENDING">Pendente</option>
+                <option value="CONFIRMED">Confirmar</option>
+                <option value="COMPLETED">Concluído</option>
+                <option value="CANCELLED">Cancelar</option>
+              </select>
+              <a href="https://wa.me/55${apt.client?.phone?.replace(/\\D/g, '') || ''}?text=Seu%20agendamento%20para%20o%20corte%20${encodeURIComponent(apt.service?.name || '')}%20com%20${encodeURIComponent(apt.barber?.name || '')}%20est%C3%A1%20confirmado!" target="_blank" class="btn btn-outline-success btn-sm w-100 mt-1" style="font-size: 0.75rem;"><i class="fa-brands fa-whatsapp me-1"></i>Avisar Confirmação</a>
+            </td>
+          </tr>
+        `;
+        });
+      } catch (e) { console.error(e); }
+    }
+
+    async function updateStatus(id, selectElement) {
+      const newStatus = selectElement.value;
+      if (!newStatus) return;
+      try {
+        const res = await fetch(`/api/agendamentos/${id}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        if (res.ok) loadAgenda();
+        else alert("Erro ao atualizar!");
+      } catch (e) { alert("Sem conexão"); }
+    }
+
+    // 2. CARREGAR E CRIAR BARBEIROS
+    async function loadBarbers() {
+      try {
+        const res = await fetch('/api/barbers');
+        const data = await res.json();
+        const list = document.getElementById('barbersList');
+        list.innerHTML = '';
+        if (data.length === 0) {
+          list.innerHTML = '<div class="col-12 text-center text-muted">Nenhum barbeiro cadastrado.</div>';
+          return;
+        }
+        data.forEach(b => {
+          list.innerHTML += `
+          <div class="col-md-4 mb-3">
+            <div class="card bg-dark border-secondary h-100">
+              <div class="card-body text-center">
+                <div class="display-4 text-warning mb-2"><i class="fa-solid fa-circle-user"></i></div>
+                <h5 class="card-title text-white">${b.name}</h5>
+                <p class="card-text text-muted small"><i class="fa-regular fa-clock me-1"></i>${b.workStartTime} até ${b.workEndTime}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        });
+      } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('barberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('bName').value,
+        workStartTime: document.getElementById('bStart').value,
+        workEndTime: document.getElementById('bEnd').value
+      };
+      const res = await fetch('/api/barbers', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        bootstrap.Modal.getInstance(document.getElementById('addBarberModal')).hide();
+        document.getElementById('barberForm').reset();
+        loadBarbers();
+      } else alert('Validacao falhou!');
+    });
+
+    // 3. CARREGAR E CRIAR SERVIÇOS
+    async function loadServices() {
+      try {
+        const res = await fetch('/api/services');
+        const data = await res.json();
+        const tbody = document.getElementById('servicesTableBody');
+        tbody.innerHTML = '';
+        if (data.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="text-center py-4 text-muted">Nenhum serviço cadastrado.</td></tr>';
+          return;
+        }
+        data.forEach(s => {
+          tbody.innerHTML += `
+          <tr>
+            <td class="text-secondary">#${s.id}</td>
+            <td class="text-white fw-bold">${s.name}</td>
+            <td class="text-warning"><i class="fa-regular fa-clock me-1"></i>${s.durationMinutes}m</td>
+            <td class="text-success fw-bold">R$ ${s.price.toFixed(2)}</td>
+          </tr>
+        `;
+        });
+      } catch (e) { console.error(e); }
+    }
+
+    document.getElementById('serviceForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById('sName').value,
+        price: parseFloat(document.getElementById('sPrice').value),
+        durationMinutes: parseInt(document.getElementById('sDuration').value)
+      };
+      const res = await fetch('/api/services', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        bootstrap.Modal.getInstance(document.getElementById('addServiceModal')).hide();
+        document.getElementById('serviceForm').reset();
+        loadServices();
+      } else alert('Validacao falhou!');
+    });
+
+    // 4. WHATSAPP BOT STATUS
+    function checkWhatsAppStatus() {
+      fetch('/api/whatsapp/status')
+        .then(res => res.json())
+        .then(data => {
+          const badge = document.getElementById('waStatusBadge');
+          const qrContainer = document.getElementById('waQrCodeContainer');
+          const img = document.getElementById('waQrCodeImg');
+          
+          if (data.status === 'CONNECTED') {
+            badge.className = 'status-badge status-COMPLETED';
+            badge.innerText = 'CONECTADO E PRONTO';
+            qrContainer.style.display = 'none';
+          } else if (data.status === 'WAITING_QR') {
+            badge.className = 'status-badge status-PENDING';
+            badge.innerText = 'AGUARDANDO LEITURA DO QR CODE';
+            if (data.qrDataUrl) {
+              img.src = data.qrDataUrl;
+              qrContainer.style.display = 'block';
+            }
+          } else {
+            badge.className = 'status-badge status-CANCELLED';
+            badge.innerText = 'DESCONECTADO / INICIANDO';
+            qrContainer.style.display = 'none';
+          }
+        })
+        .catch(err => console.error(err));
+    }
+
+    // Init
+    loadAgenda();
+    checkWhatsAppStatus();
+    setInterval(checkWhatsAppStatus, 3000); // Polling a cada 3s
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Client {
+  id           Int           @id @default(autoincrement())
+  name         String
+  phone        String?
+  appointments Appointment[]
+}
+
+model Barber {
+  id            Int           @id @default(autoincrement())
+  name          String
+  workStartTime String?       // Ex: "09:00"
+  workEndTime   String?       // Ex: "18:00"
+  appointments  Appointment[]
+}
+
+model Service {
+  id              Int           @id @default(autoincrement())
+  name            String
+  description     String?
+  price           Float         @default(0)
+  durationMinutes Int           @default(30)
+  appointments    Appointment[]
+}
+
+model Appointment {
+  id        Int      @id @default(autoincrement())
+  startTime DateTime
+  endTime   DateTime
+  status    String   @default("PENDING") // PENDING, CONFIRMED, COMPLETED, CANCELLED
+
+  client    Client   @relation(fields: [clientId], references: [id])
+  clientId  Int
+  
+  barber    Barber   @relation(fields: [barberId], references: [id])
+  barberId  Int
+  
+  service   Service  @relation(fields: [serviceId], references: [id])
+  serviceId Int
+}
